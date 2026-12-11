@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Collector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/styles.css">
+  <script type="module" src="ads.js"></script>
+</head>
+<body data-module="ads">
+  <!-- shared/layout.js fills the header -->
+  <header></header>
+
+  <main>
+    <section class="card">
+      <h2 data-i18n="name_ads">Meta Ads Intelligence</h2>
+      <p data-i18n="adsIntro">Choose a report you exported from Ads Manager as CSV.</p>
+
+      <p class="approval" data-i18n="approvalNote">This app only reads reports. It never publishes, activates, changes or pauses ads, and never spends money.</p>
+
+      <details class="help">
+        <summary data-i18n="helpTitle">How to use this page</summary>
+        <ol>
+          <li data-i18n="help1">In Ads Manager, set the language to English.</li>
+          <li data-i18n="help2">Open the Ads tab and choose a date range.</li>
+          <li data-i18n="help3">Show these columns: Campaign name, Ad set name, Ad name, Delivery, Results, Result type, Amount spent, Impressions, Reach, Link clicks. If you have them, add Messaging conversations started and On-Facebook leads. Do not add breakdowns.</li>
+          <li data-i18n="help4">Export the table as a CSV file. Menu names in Ads Manager can differ a little.</li>
+          <li data-i18n="help5">Choose that file below. Never use a file with customers' names or phone numbers.</li>
+          <li data-i18n="help6">Type your target cost per result for each campaign and read the suggestions.</li>
+          <li data-i18n="help7">Check each suggestion yourself, then make any change in Ads Manager.</li>
+        </ol>
+      </details>
+
+      <label for="report-file" data-i18n="chooseFile">Report file (CSV)</label>
+      <div class="file-pick">
+        <!-- The browser's own button cannot be translated, so we show ours. -->
+        <input type="file" id="report-file" class="visually-hidden" accept=".csv,text/csv">
+        <label for="report-file" class="file-button" data-i18n="chooseButton">Choose file</label>
+        <span id="file-name" dir="auto" data-i18n="noFile">No file chosen</span>
+      </div>
+      <p class="status" data-i18n="privacyNote">The file is read in your browser. It is not saved or sent anywhere.</p>
+
+      <div id="report" class="result" aria-live="polite" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

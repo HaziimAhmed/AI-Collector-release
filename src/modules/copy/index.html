@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Collector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/styles.css">
+  <script type="module" src="caption-writer.js"></script>
+</head>
+<body data-module="copy">
+  <!-- shared/layout.js fills the header -->
+  <header></header>
+
+  <main>
+    <section class="card">
+      <p class="department" data-i18n="department">Writing Studio</p>
+      <h2 data-i18n="toolName">Caption Writer</h2>
+
+      <form id="caption-form">
+        <label for="topic" data-i18n="topic">Topic or product</label>
+        <input type="text" id="topic" name="topic" maxlength="200" autocomplete="off">
+        <p id="topic-error" class="error" role="alert" data-i18n="emptyTopic" hidden>Type a topic or product first.</p>
+
+        <label for="platform" data-i18n="platform">Platform</label>
+        <select id="platform" name="platform">
+          <option value="facebook" data-i18n="facebook">Facebook</option>
+          <option value="instagram" data-i18n="instagram">Instagram</option>
+          <option value="linkedin" data-i18n="linkedin">LinkedIn</option>
+        </select>
+
+        <label for="tone" data-i18n="tone">Tone</label>
+        <select id="tone" name="tone">
+          <option value="professional" data-i18n="professional">Professional</option>
+          <option value="friendly" data-i18n="friendly">Friendly</option>
+          <option value="persuasive" data-i18n="persuasive">Persuasive</option>
+          <option value="luxury" data-i18n="luxury">Luxury</option>
+        </select>
+
+        <label for="captionLanguage" data-i18n="captionLanguage">Caption language</label>
+        <select id="captionLanguage" name="captionLanguage">
+          <option value="arz" data-i18n="egyptian">Egyptian Arabic</option>
+          <option value="msa" data-i18n="standard">Modern Standard Arabic</option>
+          <option value="en" data-i18n="english">English</option>
+        </select>
+
+        <button type="submit" data-i18n="generate">Generate</button>
+      </form>
+
+      <div id="result" class="result" aria-live="polite" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

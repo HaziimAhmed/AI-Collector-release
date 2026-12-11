@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Collector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/shared/styles.css">
+  <script type="module" src="audience.js"></script>
+</head>
+<body data-module="audience">
+  <!-- shared/layout.js fills the header -->
+  <header></header>
+
+  <main>
+    <section class="card">
+      <h2 data-i18n="aud_heading">Project brief</h2>
+      <p data-i18n="aud_intro">One brief describes one business and one campaign. It starts empty. If you do not know an answer, type “Unknown”.</p>
+      <p class="status" data-i18n="aud_privacy">Never type customers’ names or phone numbers. Your brief is not sent anywhere and is not remembered. It is kept only if you save it to a file.</p>
+
+      <!-- No values are filled in here, and the browser is told not to suggest any. -->
+      <form id="brief-form" autocomplete="off" spellcheck="false" novalidate>
+        <label for="offer" data-i18n="aud_offer">What do you sell, and what makes it different?</label>
+        <textarea id="offer" name="offer" autocomplete="off" rows="3" maxlength="2000"></textarea>
+        <p id="offer-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="productPlace" data-i18n="aud_productPlace">Where is the product or service? (optional)</label>
+        <input type="text" id="productPlace" name="productPlace" autocomplete="off" maxlength="200">
+
+        <label for="price" data-i18n="aud_price">Price or price range, with its currency</label>
+        <input type="text" id="price" name="price" autocomplete="off" maxlength="200">
+        <p id="price-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="buyerPlaces" data-i18n="aud_buyerPlaces">Where are the buyers you want?</label>
+        <textarea id="buyerPlaces" name="buyerPlaces" autocomplete="off" rows="3" maxlength="2000"></textarea>
+        <p id="buyerPlaces-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="goal" data-i18n="aud_goal">What should this campaign achieve?</label>
+        <textarea id="goal" name="goal" autocomplete="off" rows="3" maxlength="2000"></textarea>
+        <p id="goal-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="response" data-i18n="aud_response">How should people respond to the ad?</label>
+        <input type="text" id="response" name="response" autocomplete="off" maxlength="200">
+        <p id="response-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="languages" data-i18n="aud_languages">Language or languages of the ads</label>
+        <input type="text" id="languages" name="languages" autocomplete="off" maxlength="200">
+        <p id="languages-error" class="error" role="alert" data-i18n="aud_required" hidden>This is needed. If you do not know, type “Unknown”.</p>
+
+        <label for="budget" data-i18n="aud_budget">Advertising budget, currency and period (optional)</label>
+        <input type="text" id="budget" name="budget" autocomplete="off" maxlength="200">
+
+        <label for="buyerKnowledge" data-i18n="aud_buyerKnowledge">What do you already know about buyers? (optional)</label>
+        <textarea id="buyerKnowledge" name="buyerKnowledge" autocomplete="off" rows="3" maxlength="2000"></textarea>
+
+        <label for="competitors" data-i18n="aud_competitors">Competitors you know (optional)</label>
+        <textarea id="competitors" name="competitors" autocomplete="off" rows="3" maxlength="2000"></textarea>
+
+        <label for="limits" data-i18n="aud_limits">What must not be said or targeted? (optional)</label>
+        <textarea id="limits" name="limits" autocomplete="off" rows="3" maxlength="2000"></textarea>
+
+        <label for="businessName" data-i18n="aud_businessName">Business name (optional)</label>
+        <input type="text" id="businessName" name="businessName" autocomplete="off" maxlength="200">
+
+        <label class="check">
+          <input type="checkbox" id="nameInSearch" name="nameInSearch">
+          <span data-i18n="aud_nameInSearch">Allow the business name to be used in web searches</span>
+        </label>
+
+        <button type="submit" data-i18n="aud_submit">Check my brief</button>
+      </form>
+
+      <div class="brief-actions">
+        <button type="button" id="save-brief" class="secondary" data-i18n="aud_save">Save to a file</button>
+        <input type="file" id="brief-file" class="visually-hidden" accept=".json,application/json">
+        <label for="brief-file" class="file-button" data-i18n="aud_open">Open a saved brief</label>
+        <button type="button" id="new-brief" class="secondary" data-i18n="aud_new">New empty brief</button>
+      </div>
+      <p id="brief-status" role="status"></p>
+
+      <div id="summary" class="result" aria-live="polite" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

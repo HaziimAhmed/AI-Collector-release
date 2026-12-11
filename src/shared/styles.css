@@ -1,0 +1,506 @@
+/* The look of the AI-Collector pages */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2433;
+  background: #f4f5f9;
+}
+
+header,
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  color: #5a6072;
+}
+
+.card {
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #dde0ea;
+  border-radius: 12px;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+}
+
+.department {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b46c9;
+}
+
+.status {
+  display: inline-block;
+  margin-bottom: 0;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  background: #eeedfb;
+  border-radius: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c5c9d8;
+  border-radius: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: #ffffff;
+}
+
+button {
+  cursor: pointer;
+  color: #ffffff;
+  background: #4b46c9;
+  border-color: #4b46c9;
+}
+
+form button {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+button.secondary {
+  color: #4b46c9;
+  background: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid #9b97ee;
+  outline-offset: 2px;
+}
+
+.result {
+  margin-top: 1.5rem;
+  border-top: 1px solid #dde0ea;
+}
+
+.caption {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f4f5f9;
+  border: 1px solid #dde0ea;
+  border-radius: 8px;
+  white-space: pre-line; /* keep the line breaks */
+  overflow-wrap: anywhere;
+}
+
+.caption-text {
+  margin: 0 0 0.75rem;
+}
+
+button.copy {
+  min-width: 6rem;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: #b3261e;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Audience page: the answers shown back */
+.answers dt {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #5a6072;
+}
+
+.answers dd {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* English answers stay on the right side of an Arabic page */
+html[dir="rtl"] .answers dd {
+  text-align: right;
+}
+
+textarea[aria-invalid="true"],
+input[aria-invalid="true"] {
+  border: 2px solid #b3261e;
+}
+
+/* Phones: less empty space, and buttons that are easy to tap */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  button,
+  input,
+  select {
+    min-height: 44px;
+  }
+
+  button.copy {
+    width: 100%;
+  }
+}
+
+/* Menu */
+.brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a,
+nav .soon {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+  border: 1px solid #dde0ea;
+  border-radius: 8px;
+}
+
+nav a {
+  color: #4b46c9;
+  background: #ffffff;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  color: #ffffff;
+  background: #4b46c9;
+  border-color: #4b46c9;
+}
+
+nav .soon {
+  color: #6b7080; /* not built yet */
+  border-style: dashed;
+}
+
+/* Home page cards */
+#module-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.card .open {
+  color: #4b46c9;
+  font-weight: 600;
+}
+
+/* Ad report table */
+body[data-module="ads"] header,
+body[data-module="ads"] main {
+  max-width: 70rem;
+}
+
+.table-scroll {
+  overflow-x: auto; /* wide tables scroll sideways inside the card */
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  text-align: start;
+  border: 1px solid #dde0ea;
+  white-space: nowrap;
+}
+
+th {
+  background: #f4f5f9;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.totals div {
+  padding: 0.5rem 0.75rem;
+  background: #f4f5f9;
+  border: 1px solid #dde0ea;
+  border-radius: 8px;
+}
+
+.totals dt {
+  font-size: 0.8rem;
+  color: #5a6072;
+}
+
+.totals dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+/* Targets and suggestions */
+.targets input {
+  max-width: 14rem;
+}
+
+.rules {
+  font-size: 0.9rem;
+  color: #5a6072;
+}
+
+.advice-counts {
+  font-weight: 600;
+}
+
+.advice {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dde0ea;
+  border-inline-start: 6px solid #9aa0b2;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.advice p {
+  margin: 0.15rem 0;
+}
+
+.verdict {
+  display: inline-block;
+  padding: 0 0.6rem;
+  margin-inline-end: 0.25rem;
+  color: #ffffff;
+  background: #6b7080;
+  border-radius: 6px;
+}
+
+.advice-stop { border-inline-start-color: #b3261e; }
+.advice-stop .verdict { background: #b3261e; }
+.advice-fix { border-inline-start-color: #8a5a00; }
+.advice-fix .verdict { background: #8a5a00; }
+.advice-keep { border-inline-start-color: #1b6e3c; }
+.advice-keep .verdict { background: #1b6e3c; }
+
+.advice-campaign,
+.advice-numbers {
+  font-size: 0.85rem;
+  color: #5a6072;
+}
+
+.warning {
+  font-size: 0.85rem;
+  color: #8a5a00;
+}
+
+/* Ads page: approval note, instructions and file button */
+.approval {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.help {
+  margin-bottom: 1rem;
+}
+
+.help summary {
+  padding: 0.5rem 0;
+  font-weight: 600;
+  color: #4b46c9;
+  cursor: pointer;
+}
+
+.help li {
+  margin-bottom: 0.35rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.file-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.file-pick .file-button {
+  min-height: 44px;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  background: #4b46c9;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.file-pick input:focus-visible + .file-button {
+  outline: 3px solid #9b97ee;
+  outline-offset: 2px;
+}
+
+/* The first column stays visible while a wide table is scrolled sideways */
+.table-scroll th:first-child,
+.table-scroll td:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 7rem;
+  max-width: 11rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  background: #ffffff;
+}
+
+.table-scroll th:first-child {
+  background: #f4f5f9;
+}
+
+/* Follow the page direction, because a cell may have its own (English names) */
+html[dir="rtl"] .table-scroll th:first-child,
+html[dir="rtl"] .table-scroll td:first-child {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 480px) {
+  /* A one-line menu that scrolls sideways */
+  nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  nav li {
+    flex: none;
+  }
+
+  nav a,
+  nav .soon {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .targets input {
+    max-width: none;
+  }
+}
+
+/* Joined borders slip off a pinned column, so each cell draws its own lines */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1px;
+}
+
+th,
+td {
+  border: 0;
+  box-shadow: 0 0 0 0.5px #c5c9d8;
+}
+
+/* Project brief: the tick box, and the buttons under the form */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+.check input {
+  width: auto;
+  min-height: 0;
+  margin-top: 0.4rem;
+}
+
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.brief-actions button,
+.brief-actions .file-button {
+  min-height: 44px;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid #4b46c9;
+  border-radius: 8px;
+}
+
+.brief-actions .file-button {
+  color: #4b46c9;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.brief-actions input:focus-visible + .file-button {
+  outline: 3px solid #9b97ee;
+  outline-offset: 2px;
+}
